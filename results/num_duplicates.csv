@@ -1,4 +1,17 @@
 file,rows,dup_groups,extra_rows
+num_2024q4.parquet,7679526,0,0
+num_2025_10.parquet,1680427,0,0
+num_2025_11.parquet,5372446,0,0
+num_2025_12.parquet,751360,0,0
+num_2025q1.parquet,9597228,0,0
+num_2025q2.parquet,7684342,0,0
+num_2025q3.parquet,7697635,0,0
 num_2026_01.parquet,505197,0,0
 num_2026_02.parquet,4990819,0,0
 num_2026_03.parquet,4092008,0,0
+num_2026_04.parquet,2371536,0,0
+num_2026_05.parquet,4764194,0,0
+num_2026_06.parquet,874330,0,0
+num_2026_07.parquet,1645585,0,0
+num_2026_08.parquet,5563766,0,0
+num_2026_09.parquet,693027,0,0
