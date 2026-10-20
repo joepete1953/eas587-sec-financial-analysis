@@ -1,0 +1,4 @@
+file,rows,dup_groups,extra_rows
+num_2026_01.parquet,505197,0,0
+num_2026_02.parquet,4990819,0,0
+num_2026_03.parquet,4092008,0,0

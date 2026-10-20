@@ -1,0 +1,11 @@
+step,rows
+raw NUM,9588024
+USD only,7510154
+company-level primary values,2556064
+core tags,92240
+"comparable periods (balance sheet qtrs=0, flows qtrs=4)",78509
+10-K / 10-Q filings,66342
+non-null numeric value,66016
+"deduplicated on (cik, concept, ddate, qtrs)",63858
+dropped negative assets/liabilities,63858
+final processed,63858
