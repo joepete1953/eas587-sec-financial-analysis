@@ -18,3 +18,4 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 data/interim/*
+*.log
