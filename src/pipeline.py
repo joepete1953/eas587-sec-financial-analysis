@@ -20,7 +20,11 @@ RESULTS_DIR=ROOT/"results"
 PROCESSED_DIR=ROOT/"data"/"processed"
 
 
-MONTHS=["2026_01","2026_02","2026_03"]
+
+MONTHS=["2024q4","2025q1","2025q2","2025q3",
+        "2025_10","2025_11","2025_12",
+        "2026_01","2026_02","2026_03","2026_04","2026_05","2026_06",
+        "2026_07","2026_08","2026_09"]
 SEED=42  
 
 
@@ -37,7 +41,7 @@ def acquire():
             print(f"Failed to download {filename}: {e}")
             raise
         if i<len(MONTHS)-1:
-            time.sleep(1)  # dont hammer the SEC server
+            time.sleep(1) 
 
     elapsed=time.perf_counter()-start
     print(f"Acquire step done in {elapsed:.1f}s")

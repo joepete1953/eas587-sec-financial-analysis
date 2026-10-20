@@ -67,7 +67,6 @@ NUM_KEY=["adsh","tag","version","ddate","qtrs","uom","dimh","iprx","coreg"]
 
 
 def profile_columns(lf,name,results_dir):
-    # schema, approx cardinality (hyperloglog) and null counts in one lazy pass
     schema=lf.collect_schema()
     cols=schema.names()
     n_rows=lf.select(pl.len()).collect().item()
@@ -102,65 +101,111 @@ def top_values(lf,col,name,results_dir,k=20):
     out.write_csv(results_dir/f"top_{name}_{col}.csv")
     print(f"\nTop {col} in {name.upper()}:")
     print(out)
-
-
 def count_num_duplicates(interim_dir,results_dir):
-    
     rows=[]
     for f in sorted(interim_dir.glob("num_*.parquet")):
         lf=pl.scan_parquet(f)
         total=lf.select(pl.len()).collect().item()
-        d=(lf.group_by(NUM_KEY).agg(pl.len().alias("n"))
-           .filter(pl.col("n")>1)
-           .select(pl.len().alias("dup_groups"),(pl.col("n")-1).sum().alias("extra_rows"))
-           .collect())
+        d=(lf.select(pl.struct(NUM_KEY).hash().alias("h"))
+             .group_by("h").agg(pl.len().alias("n"))
+             .filter(pl.col("n")>1)
+             .select(pl.len().alias("dup_groups"),(pl.col("n")-1).sum().alias("extra_rows"))
+             .collect())
         rows.append({"file":f.name,"rows":total,"dup_groups":d["dup_groups"][0],"extra_rows":d["extra_rows"][0]})
     out=pl.DataFrame(rows)
     out.write_csv(results_dir/"num_duplicates.csv")
     print("\nNUM duplicates on SEC key:")
     print(out)
 
+def profile_num_by_month(num_files,results_dir):
+    
+    rows=[]
+    for f in num_files:
+        lf=pl.scan_parquet(f)
+        schema=lf.collect_schema()
+        n=lf.select(pl.len()).collect().item()
+        for c in schema.names():
+            s=lf.select(pl.col(c).null_count().alias("nulls"),
+                        pl.col(c).approx_n_unique().alias("uniq")).collect()
+            rows.append({"month":f.stem.replace("num_",""),"column":c,"stored_dtype":str(schema[c]),
+                         "rows":n,"approx_unique":s["uniq"][0],"nulls":s["nulls"][0]})
+    by_month=pl.DataFrame(rows).with_columns((100*pl.col("nulls")/pl.col("rows")).round(2).alias("null_pct"))
+    by_month.write_csv(results_dir/"profile_num_by_month.csv")
+
+    
+    overall=(by_month.group_by("column","stored_dtype")
+             .agg(pl.col("rows").sum(),pl.col("nulls").sum(),
+                  pl.col("approx_unique").max().alias("max_file_approx_unique"))
+             .with_columns((100*pl.col("nulls")/pl.col("rows")).round(2).alias("null_pct"))
+             .sort("null_pct",descending=True))
+    overall.write_csv(results_dir/"profile_num_columns.csv")
+    print(f"\nNUM: {overall['rows'][0]:,} rows across {len(num_files)} files")
+    print(overall)
+
+def top_values_by_file(files,col,name,results_dir,k=20):
+    parts=[pl.scan_parquet(f).group_by(col).agg(pl.len().alias("count")).collect() for f in files]
+    out=(pl.concat(parts).group_by(col).agg(pl.col("count").sum())
+         .sort("count",descending=True).head(k))
+    out.write_csv(results_dir/f"top_{name}_{col}.csv")
+    print(f"\nTop {col} in {name.upper()}:")
+    print(out)
 
 def profile_all(interim_dir,results_dir):
     interim_dir=Path(interim_dir)
     results_dir=Path(results_dir)
     results_dir.mkdir(parents=True,exist_ok=True)
 
-    num=pl.scan_parquet(str(interim_dir/"num_*.parquet"))
-    sub=pl.scan_parquet(str(interim_dir/"sub_*.parquet"))
+    num_files=sorted(interim_dir.glob("num_*.parquet"))
+    sub=pl.scan_parquet(str(interim_dir/"sub_*.parquet"))  
 
-    profile_columns(num,"num",results_dir)
+    profile_num_by_month(num_files,results_dir)
     profile_columns(sub,"sub",results_dir)
-    missing_by_month(num,"num",results_dir)
     missing_by_month(sub,"sub",results_dir)
 
     for col in ["uom","tag","dimn","iprx"]:
-        top_values(num,col,"num",results_dir)
+        top_values_by_file(num_files,col,"num",results_dir)
     for col in ["form","sic","source_month"]:
         top_values(sub,col,"sub",results_dir)
 
     count_num_duplicates(interim_dir,results_dir)
 
-    
+   
     n_sub=sub.select(pl.len()).collect().item()
     n_adsh=sub.select(pl.col("adsh").n_unique()).collect().item()
-    print(f"\nSUB rows: {n_sub:,}  unique adsh: {n_adsh:,}  -> {'OK' if n_sub==n_adsh else 'NOT UNIQUE'}")            
+    print(f"\nSUB rows: {n_sub:,}  unique adsh: {n_adsh:,}  -> {'OK' if n_sub==n_adsh else 'NOT UNIQUE'}")           
 
 
 
-BS_TAGS=["Assets","Liabilities","StockholdersEquity"]
+BS_TAGS=["Assets","Liabilities","StockholdersEquity",
+         "AssetsCurrent","LiabilitiesCurrent","CashAndCashEquivalentsAtCarryingValue",
+         "LongTermDebtNoncurrent","RetainedEarningsAccumulatedDeficit"]
 FLOW_TAGS=["Revenues","RevenueFromContractWithCustomerExcludingAssessedTax",
-           "NetIncomeLoss","NetCashProvidedByUsedInOperatingActivities"]
-
+           "NetIncomeLoss","NetCashProvidedByUsedInOperatingActivities",
+           "OperatingIncomeLoss","GrossProfit","CostOfRevenue",
+           "ResearchAndDevelopmentExpense","InterestExpense","IncomeTaxExpenseBenefit",
+           "NetCashProvidedByUsedInInvestingActivities","NetCashProvidedByUsedInFinancingActivities"]
 
 CONCEPTS={
     "Assets":("Assets",1),
     "Liabilities":("Liabilities",1),
     "StockholdersEquity":("Equity",1),
+    "AssetsCurrent":("CurrentAssets",1),
+    "LiabilitiesCurrent":("CurrentLiabilities",1),
+    "CashAndCashEquivalentsAtCarryingValue":("Cash",1),
+    "LongTermDebtNoncurrent":("LongTermDebt",1),
+    "RetainedEarningsAccumulatedDeficit":("RetainedEarnings",1),
     "Revenues":("Revenue",1),
     "RevenueFromContractWithCustomerExcludingAssessedTax":("Revenue",2),
     "NetIncomeLoss":("NetIncome",1),
     "NetCashProvidedByUsedInOperatingActivities":("OperatingCashFlow",1),
+    "OperatingIncomeLoss":("OperatingIncome",1),
+    "GrossProfit":("GrossProfit",1),
+    "CostOfRevenue":("CostOfRevenue",1),
+    "ResearchAndDevelopmentExpense":("RnD",1),
+    "InterestExpense":("InterestExpense",1),
+    "IncomeTaxExpenseBenefit":("IncomeTax",1),
+    "NetCashProvidedByUsedInInvestingActivities":("InvestingCashFlow",1),
+    "NetCashProvidedByUsedInFinancingActivities":("FinancingCashFlow",1),
 }
 FORMS=["10-K","10-K/A","10-Q","10-Q/A"]
 
@@ -256,7 +301,6 @@ def clean_num(interim_dir,processed_dir,results_dir):
     lf=lf.with_columns(
         sic_division(pl.col("sic")).alias("sic_division"),
         pl.col("ddate").dt.year().alias("period_year"),
-        # signed log keeps negatives (losses) and pulls in the huge right tail
         (pl.col("value").sign()*(pl.col("value").abs()+1).log10()).alias("signed_log10_value"),
     )
 
