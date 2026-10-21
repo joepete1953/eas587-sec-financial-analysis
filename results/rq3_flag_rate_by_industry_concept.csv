@@ -1,0 +1,172 @@
+sic_division,concept,n,rate
+Agriculture,Assets,168,13.690476190476192
+Agriculture,Cash,122,9.01639344262295
+Agriculture,CostOfRevenue,18,5.555555555555555
+Agriculture,CurrentAssets,157,6.369426751592357
+Agriculture,CurrentLiabilities,162,3.7037037037037033
+Agriculture,Equity,224,14.732142857142858
+Agriculture,FinancingCashFlow,77,11.688311688311687
+Agriculture,GrossProfit,57,15.789473684210526
+Agriculture,IncomeTax,57,14.035087719298245
+Agriculture,InterestExpense,28,14.285714285714285
+Agriculture,InvestingCashFlow,69,11.594202898550725
+Agriculture,Liabilities,133,7.518796992481203
+Agriculture,LongTermDebt,67,10.44776119402985
+Agriculture,NetIncome,78,14.102564102564102
+Agriculture,OperatingCashFlow,78,7.6923076923076925
+Agriculture,OperatingIncome,67,13.432835820895523
+Agriculture,RetainedEarnings,142,11.267605633802818
+Agriculture,Revenue,66,12.121212121212121
+Agriculture,RnD,18,0.0
+Construction,Assets,334,8.383233532934131
+Construction,Cash,274,7.664233576642336
+Construction,CostOfRevenue,41,9.75609756097561
+Construction,CurrentAssets,215,5.116279069767442
+Construction,CurrentLiabilities,217,2.7649769585253456
+Construction,Equity,489,11.042944785276074
+Construction,FinancingCashFlow,170,11.176470588235295
+Construction,GrossProfit,113,13.274336283185843
+Construction,IncomeTax,151,5.298013245033113
+Construction,InterestExpense,36,11.11111111111111
+Construction,InvestingCashFlow,165,7.878787878787878
+Construction,Liabilities,265,5.283018867924529
+Construction,LongTermDebt,118,16.94915254237288
+Construction,NetIncome,172,6.395348837209303
+Construction,OperatingCashFlow,174,16.666666666666664
+Construction,OperatingIncome,129,8.527131782945736
+Construction,RetainedEarnings,315,10.158730158730158
+Construction,Revenue,155,4.516129032258064
+Construction,RnD,2,0.0
+Finance & Real Estate,Assets,6735,10.556792873051226
+Finance & Real Estate,Cash,5099,6.3345754069425375
+Finance & Real Estate,CostOfRevenue,163,14.11042944785276
+Finance & Real Estate,CurrentAssets,1498,19.559412550066757
+Finance & Real Estate,CurrentLiabilities,1536,21.484375
+Finance & Real Estate,Equity,10159,10.660498080519735
+Finance & Real Estate,FinancingCashFlow,3097,9.299321924443008
+Finance & Real Estate,GrossProfit,211,13.270142180094787
+Finance & Real Estate,IncomeTax,2427,7.993407498969922
+Finance & Real Estate,InterestExpense,584,8.39041095890411
+Finance & Real Estate,InvestingCashFlow,2896,8.045580110497237
+Finance & Real Estate,Liabilities,6104,9.043250327653997
+Finance & Real Estate,LongTermDebt,415,11.325301204819278
+Finance & Real Estate,NetIncome,3012,11.487383798140769
+Finance & Real Estate,OperatingCashFlow,3130,8.881789137380192
+Finance & Real Estate,OperatingIncome,1167,13.196229648671808
+Finance & Real Estate,RetainedEarnings,5501,10.888929285584439
+Finance & Real Estate,Revenue,1897,8.856088560885608
+Finance & Real Estate,RnD,112,8.035714285714286
+Manufacturing,Assets,10280,11.410505836575876
+Manufacturing,Cash,9767,7.003173953107403
+Manufacturing,CostOfRevenue,1148,6.620209059233449
+Manufacturing,CurrentAssets,9786,7.224606580829756
+Manufacturing,CurrentLiabilities,9790,5.056179775280898
+Manufacturing,Equity,18279,13.9942009956781
+Manufacturing,FinancingCashFlow,4869,13.698911480796877
+Manufacturing,GrossProfit,2842,9.887403237156931
+Manufacturing,IncomeTax,3679,10.43761891818429
+Manufacturing,InterestExpense,991,6.659939455095863
+Manufacturing,InvestingCashFlow,4543,10.895883777239709
+Manufacturing,Liabilities,8590,8.311990686845169
+Manufacturing,LongTermDebt,3049,11.249590029517876
+Manufacturing,NetIncome,4877,8.775886815665368
+Manufacturing,OperatingCashFlow,4909,8.514972499490732
+Manufacturing,OperatingIncome,4716,8.18490245971162
+Manufacturing,RetainedEarnings,9865,6.5686771414090215
+Manufacturing,Revenue,3833,12.314114270806158
+Manufacturing,RnD,3696,4.518398268398268
+Mining,Assets,1227,13.528932355338224
+Mining,Cash,1033,13.939980638915781
+Mining,CostOfRevenue,59,15.254237288135593
+Mining,CurrentAssets,1125,14.31111111111111
+Mining,CurrentLiabilities,1119,9.651474530831099
+Mining,Equity,1949,13.853258081067214
+Mining,FinancingCashFlow,549,10.92896174863388
+Mining,GrossProfit,94,23.404255319148938
+Mining,IncomeTax,360,13.333333333333334
+Mining,InterestExpense,116,3.4482758620689653
+Mining,InvestingCashFlow,491,7.739307535641547
+Mining,Liabilities,933,10.07502679528403
+Mining,LongTermDebt,384,13.541666666666666
+Mining,NetIncome,509,12.966601178781925
+Mining,OperatingCashFlow,566,6.890459363957597
+Mining,OperatingIncome,496,10.887096774193548
+Mining,RetainedEarnings,1024,9.86328125
+Mining,Revenue,396,10.353535353535353
+Mining,RnD,43,13.953488372093023
+Retail,Assets,1286,6.2208398133748055
+Retail,Cash,1106,5.605786618444846
+Retail,CostOfRevenue,113,2.6548672566371683
+Retail,CurrentAssets,1203,4.987531172069826
+Retail,CurrentLiabilities,1181,2.79424216765453
+Retail,Equity,2025,9.432098765432098
+Retail,FinancingCashFlow,604,9.7682119205298
+Retail,GrossProfit,350,4.0
+Retail,IncomeTax,555,8.64864864864865
+Retail,InterestExpense,137,4.37956204379562
+Retail,InvestingCashFlow,570,4.385964912280701
+Retail,Liabilities,949,3.7934668071654376
+Retail,LongTermDebt,503,7.3558648111332
+Retail,NetIncome,611,10.310965630114566
+Retail,OperatingCashFlow,602,8.970099667774086
+Retail,OperatingIncome,571,9.98248686514886
+Retail,RetainedEarnings,1191,7.976490344248531
+Retail,Revenue,559,3.9355992844364938
+Retail,RnD,42,11.904761904761903
+Services,Assets,4704,12.797619047619047
+Services,Cash,4591,6.53452406883032
+Services,CostOfRevenue,861,5.342624854819976
+Services,CurrentAssets,4471,9.214940729143368
+Services,CurrentLiabilities,4532,6.398940864960283
+Services,Equity,8598,15.352407536636429
+Services,FinancingCashFlow,2327,12.376450365277181
+Services,GrossProfit,1172,9.215017064846416
+Services,IncomeTax,1907,11.064499213424227
+Services,InterestExpense,443,7.674943566591422
+Services,InvestingCashFlow,2121,9.853842527109855
+Services,Liabilities,4244,7.704995287464655
+Services,LongTermDebt,1445,12.59515570934256
+Services,NetIncome,2358,10.60220525869381
+Services,OperatingCashFlow,2362,10.626587637595259
+Services,OperatingIncome,2272,10.475352112676056
+Services,RetainedEarnings,4642,11.28823782852219
+Services,Revenue,2122,9.142318567389255
+Services,RnD,1081,4.717853839037928
+Transport & Utilities,Assets,1811,6.570955273329653
+Transport & Utilities,Cash,1691,8.45653459491425
+Transport & Utilities,CostOfRevenue,99,4.040404040404041
+Transport & Utilities,CurrentAssets,1623,6.099815157116451
+Transport & Utilities,CurrentLiabilities,1625,4.676923076923077
+Transport & Utilities,Equity,2365,10.6553911205074
+Transport & Utilities,FinancingCashFlow,874,9.610983981693364
+Transport & Utilities,GrossProfit,110,24.545454545454547
+Transport & Utilities,IncomeTax,795,9.559748427672957
+Transport & Utilities,InterestExpense,218,1.834862385321101
+Transport & Utilities,InvestingCashFlow,853,5.3927315357561545
+Transport & Utilities,Liabilities,1056,6.0606060606060606
+Transport & Utilities,LongTermDebt,854,6.674473067915692
+Transport & Utilities,NetIncome,815,9.447852760736195
+Transport & Utilities,OperatingCashFlow,879,6.370875995449373
+Transport & Utilities,OperatingIncome,860,9.069767441860465
+Transport & Utilities,RetainedEarnings,1515,9.900990099009901
+Transport & Utilities,Revenue,750,4.0
+Transport & Utilities,RnD,105,15.238095238095239
+Wholesale,Assets,599,9.515859766277128
+Wholesale,Cash,458,6.331877729257641
+Wholesale,CostOfRevenue,75,8.0
+Wholesale,CurrentAssets,564,4.25531914893617
+Wholesale,CurrentLiabilities,562,4.270462633451958
+Wholesale,Equity,918,12.309368191721132
+Wholesale,FinancingCashFlow,287,6.968641114982578
+Wholesale,GrossProfit,240,5.416666666666667
+Wholesale,IncomeTax,252,7.142857142857142
+Wholesale,InterestExpense,70,5.714285714285714
+Wholesale,InvestingCashFlow,268,12.313432835820896
+Wholesale,Liabilities,476,6.302521008403361
+Wholesale,LongTermDebt,247,8.906882591093117
+Wholesale,NetIncome,287,11.498257839721255
+Wholesale,OperatingCashFlow,289,12.45674740484429
+Wholesale,OperatingIncome,278,8.992805755395683
+Wholesale,RetainedEarnings,563,7.8152753108348145
+Wholesale,Revenue,257,7.003891050583658
+Wholesale,RnD,35,5.714285714285714

@@ -4,6 +4,7 @@ Run from repo root:  python src/pipeline.py
 Steps: acquire raw -> ingest to parquet -> profile -> clean -> processed
 """
 import resource
+import sys
 import time
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import requests
 
 from data_access import download_to_raw
 from data_cleaning import ingest_month, profile_all, clean_num
+from analytics import main as run_analytics
 
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -57,6 +59,11 @@ def ingest(zip_paths):
 
 
 def main():
+    if "--analytics-only" in sys.argv:
+        print("Running analytics using existing processed data")
+        run_analytics()
+        return
+
     print("=== Step 1: Acquire raw SEC packages ===")
     zip_paths=acquire()
 
@@ -72,7 +79,13 @@ def main():
     clean_num(INTERIM_DIR,PROCESSED_DIR,RESULTS_DIR)
     print(f"Clean step done in {time.perf_counter()-start:.1f}s")
 
-    peak_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024
+    print("\n=== Step 5: EDA and analytics ===")
+    start = time.perf_counter()
+    run_analytics()
+    print(f"Analytics step done in {time.perf_counter()-start:.1f}s")
+
+    peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    peak_mb = peak / (1024 ** 2) if sys.platform == "darwin" else peak / 1024
     print(f"\nPeak memory used: {peak_mb:.0f} MB")
 
 
